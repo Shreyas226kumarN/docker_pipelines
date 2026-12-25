@@ -22,6 +22,12 @@ pipeline {
                 bat 'python -m py_compile app.py'
             }
         }
+        stage('Check Docker') {
+    steps {
+        bat 'where docker'
+        bat 'docker --version'
+    }
+}
 
         stage('3. Build & Tag Docker Image') {
             steps {
