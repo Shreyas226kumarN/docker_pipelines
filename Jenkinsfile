@@ -30,12 +30,14 @@ pipeline {
 }
 
         stage('3. Build & Tag Docker Image') {
-            steps {
-                echo 'Building Docker image...'
-                bat "docker build -f dockerfile -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
-                bat "docker tag ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ${REGISTRY}/${IMAGE_NAME}:latest"
-            }
-        }
+    steps {
+        echo 'Building Docker image...'
+
+        bat '"C:\\Users\\WELCOME\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -f dockerfile -t %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% .'
+
+        bat '"C:\\Users\\WELCOME\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" tag %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% %REGISTRY%/%IMAGE_NAME%:latest'
+    }
+}
 
         stage('4. Push Image to Registry') {
             steps {
