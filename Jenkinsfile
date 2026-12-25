@@ -22,10 +22,9 @@ pipeline {
                 bat 'python -m py_compile app.py'
             }
         }
-        stage('Check Docker') {
+       stage('Check Docker') {
     steps {
-        bat 'where docker'
-        bat 'docker --version'
+        bat '"C:\\Users\\WELCOME\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" --version'
     }
 }
 
@@ -39,13 +38,15 @@ pipeline {
     }
 }
 
-        stage('4. Push Image to Registry') {
-            steps {
-                echo 'Pushing Docker image...'
-                bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-                bat "docker push ${REGISTRY}/${IMAGE_NAME}:latest"
-            }
-        }
+       stage('4. Push Image to Registry') {
+    steps {
+        echo 'Pushing Docker image...'
+
+        bat '"C:\\Users\\WELCOME\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER%'
+
+        bat '"C:\\Users\\WELCOME\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push %REGISTRY%/%IMAGE_NAME%:latest'
+    }
+}
     }
 
     post {
